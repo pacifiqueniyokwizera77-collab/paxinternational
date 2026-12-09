@@ -13,6 +13,14 @@ body{margin:0;background:#FAF7F2}
 a{color:#0E4D3A;text-decoration:none}
 a:hover{color:#083427}
 html{scroll-behavior:smooth}
+
+.f-label{display:block;font-size:14px;font-weight:600;margin:0 0 8px;color:#14211C}
+.f-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#14211C;background:#fff;border:1.5px solid #CFC6B4;border-radius:12px;padding:13px 14px;min-height:48px}
+.f-input:focus{outline:3px solid #E3A72F;outline-offset:1px;border-color:#0E4D3A}
+textarea.f-input{min-height:96px;resize:vertical}
+.f-btn{font:inherit;font-weight:600;font-size:16px;border-radius:999px;padding:15px 28px;min-height:48px;cursor:pointer;border:1.5px solid #0E4D3A}
+.f-btn:focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
+.f-err{color:#9B2C1F;font-size:14px;margin-top:6px;min-height:0}
 </style>
 
 </head>
@@ -30,7 +38,7 @@ html{scroll-behavior:smooth}
   <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500">
     <a href="#services">Services</a>
     <a href="#etapes">Comment ça marche</a>
-    <a href="#contact" style="background:#0E4D3A;color:#FAF7F2;padding:12px 22px;border-radius:999px">Demander un devis</a>
+    <a href="#rdv" style="background:#0E4D3A;color:#FAF7F2;padding:12px 22px;border-radius:999px">Prendre rendez-vous</a>
   </div>
 </div>
 
@@ -41,7 +49,7 @@ html{scroll-behavior:smooth}
     <h1 style="font-family:Fraunces,serif;font-weight:600;font-size:60px;line-height:1.05;margin:24px 0 20px;letter-spacing:-0.01em">Partez à l'étranger, <span style="color:#0E4D3A">l'esprit en paix.</span></h1>
     <p style="font-size:19px;max-width:520px;margin:0 0 32px;color:#33443C">Vente de billets d'avion, réservation d'hôtels, traduction de documents et assistance aux étudiants qui veulent étudier à l'étranger : une seule agence pour préparer votre départ, de la première démarche à l'arrivée.</p>
     <div style="display:flex;flex-wrap:wrap;gap:14px">
-      <a href="#contact" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;min-height:20px">Demander un devis gratuit</a>
+      <a href="#rdv" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;min-height:20px">Prendre rendez-vous</a>
       <a href="#services" style="border:1.5px solid #14211C;color:#14211C;padding:14px 28px;border-radius:999px;font-weight:600;font-size:16px">Voir nos services</a>
     </div>
   </div>
@@ -125,7 +133,68 @@ html{scroll-behavior:smooth}
       <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:38px;line-height:1.12;margin:0 0 16px">Un projet d'études à l'étranger ?</h2>
       <p style="margin:0;font-size:18px;color:#DCEBE3;max-width:620px">Parlons de votre parcours, de vos choix de formation et des démarches à suivre. Le premier échange est gratuit.</p>
     </div>
-    <a href="#contact" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px">Prendre rendez-vous</a>
+    <a href="#rdv" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px">Prendre rendez-vous</a>
+  </div>
+</div>
+
+
+<!-- RENDEZ-VOUS -->
+<div id="rdv" style="background:#F0EADF;padding:88px 0">
+  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:56px">
+    <div style="flex:1 1 340px;min-width:0">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Rendez-vous</div>
+      <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 20px">Réservez un rendez-vous</h2>
+      <p style="margin:0 0 24px;font-size:18px;color:#33443C;max-width:420px">Choisissez le service, le jour et l'heure qui vous conviennent. Nous confirmons votre rendez-vous sur WhatsApp ou par e-mail.</p>
+      <div style="background:#FAF7F2;border-radius:16px;padding:20px 24px;max-width:420px;font-size:15px;color:#33443C">
+        <div style="font-weight:600;color:#14211C;margin-bottom:4px">Horaires d'ouverture</div>
+        Du lundi au samedi, de 9 h à 17 h (heure de Bujumbura). Fermé le dimanche.
+      </div>
+    </div>
+    <form id="rdv-form" novalidate style="flex:1 1 440px;min-width:0;background:#FAF7F2;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:20px">
+      <div>
+        <label class="f-label" for="f-nom">Nom complet</label>
+        <input class="f-input" id="f-nom" name="nom" type="text" autocomplete="name" required>
+      </div>
+      <div>
+        <label class="f-label" for="f-tel">Téléphone ou WhatsApp</label>
+        <input class="f-input" id="f-tel" name="tel" type="tel" autocomplete="tel" placeholder="+257 …" required>
+      </div>
+      <div>
+        <label class="f-label" for="f-service">Service souhaité</label>
+        <select class="f-input" id="f-service" name="service" required>
+          <option value="">Choisissez un service</option>
+          <option>Billet d'avion</option>
+          <option>Réservation d'hôtel</option>
+          <option>Traduction de documents</option>
+          <option>Assistance pour études à l'étranger</option>
+          <option>Autre demande</option>
+        </select>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px">
+        <div style="flex:1 1 180px;min-width:0">
+          <label class="f-label" for="f-date">Date souhaitée</label>
+          <input class="f-input" id="f-date" name="date" type="date" required>
+        </div>
+        <div style="flex:1 1 140px;min-width:0">
+          <label class="f-label" for="f-heure">Heure</label>
+          <select class="f-input" id="f-heure" name="heure" required>
+            <option value="">Choisir</option>
+            <option>9 h</option><option>10 h</option><option>11 h</option><option>12 h</option>
+            <option>13 h</option><option>14 h</option><option>15 h</option><option>16 h</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="f-label" for="f-msg">Précisions (facultatif)</label>
+        <textarea class="f-input" id="f-msg" name="msg" placeholder="Destination, dates de voyage, université visée…"></textarea>
+      </div>
+      <div id="f-erreur" class="f-err" role="alert"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button type="submit" class="f-btn" data-mode="wa" style="background:#0E4D3A;color:#FAF7F2">Envoyer par WhatsApp</button>
+        <button type="submit" class="f-btn" data-mode="mail" style="background:transparent;color:#0E4D3A">Envoyer par e-mail</button>
+      </div>
+      <p id="f-ok" role="status" style="margin:0;font-size:14px;color:#33443C"></p>
+    </form>
   </div>
 </div>
 
@@ -154,5 +223,40 @@ html{scroll-behavior:smooth}
 
 </div>
 
+<script>
+(function(){
+  var form=document.getElementById('rdv-form');
+  if(!form) return;
+  var WA='33745334470', MAIL='pacifiqueniyokwizera77@gmail.com';
+  var dateEl=document.getElementById('f-date');
+  var d=new Date(); d.setDate(d.getDate()+1);
+  var iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+  dateEl.min=iso(d);
+  var mode='wa';
+  Array.prototype.forEach.call(form.querySelectorAll('button[type=submit]'),function(b){
+    b.addEventListener('click',function(){mode=b.getAttribute('data-mode');});
+  });
+  function fr(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim();};
+    var nom=g('f-nom'),tel=g('f-tel'),serv=g('f-service'),date=g('f-date'),heure=g('f-heure'),msg=g('f-msg');
+    var err=document.getElementById('f-erreur'),ok=document.getElementById('f-ok');
+    ok.textContent='';
+    if(!nom||!tel||!serv||!date||!heure){err.textContent='Merci de remplir tous les champs obligatoires.';return;}
+    var dt=new Date(date+'T12:00:00');
+    if(dt.getDay()===0){err.textContent="L'agence est fermée le dimanche. Choisissez un autre jour.";return;}
+    err.textContent='';
+    var txt="Bonjour Pax International,\nje souhaite prendre rendez-vous.\n\nNom : "+nom+"\nTéléphone : "+tel+"\nService : "+serv+"\nDate : "+fr(date)+" à "+heure+" (heure de Bujumbura)"+(msg?"\nPrécisions : "+msg:"")+"\n\nMerci de me confirmer le rendez-vous.";
+    if(mode==='wa'){
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
+      ok.textContent='WhatsApp s\'ouvre avec votre demande. Appuyez sur Envoyer pour la transmettre.';
+    }else{
+      window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de rendez-vous - '+serv)+'&body='+encodeURIComponent(txt);
+      ok.textContent='Votre application e-mail s\'ouvre avec votre demande. Envoyez le message pour la transmettre.';
+    }
+  });
+})();
+</script>
 </body>
 </html>
