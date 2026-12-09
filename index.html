@@ -144,7 +144,7 @@ textarea.f-input{min-height:96px;resize:vertical}
     <div style="flex:1 1 340px;min-width:0">
       <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Rendez-vous</div>
       <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 20px">Réservez un rendez-vous</h2>
-      <p style="margin:0 0 24px;font-size:18px;color:#33443C;max-width:420px">Choisissez le service, le jour et l'heure qui vous conviennent. Nous confirmons votre rendez-vous sur WhatsApp ou par e-mail.</p>
+      <p style="margin:0 0 24px;font-size:18px;color:#33443C;max-width:420px">Choisissez le service, le jour et l'heure qui vous conviennent. Nous vous confirmons votre rendez-vous par e-mail ou par téléphone.</p>
       <div style="background:#FAF7F2;border-radius:16px;padding:20px 24px;max-width:420px;font-size:15px;color:#33443C">
         <div style="font-weight:600;color:#14211C;margin-bottom:4px">Horaires d'ouverture</div>
         Du lundi au samedi, de 9 h à 17 h (heure de Bujumbura). Fermé le dimanche.
@@ -185,13 +185,16 @@ textarea.f-input{min-height:96px;resize:vertical}
         </div>
       </div>
       <div>
+        <label class="f-label" for="f-mail">Votre e-mail (facultatif)</label>
+        <input class="f-input" id="f-mail" name="mail" type="email" autocomplete="email" placeholder="nom@exemple.com">
+      </div>
+      <div>
         <label class="f-label" for="f-msg">Précisions (facultatif)</label>
         <textarea class="f-input" id="f-msg" name="msg" placeholder="Destination, dates de voyage, université visée…"></textarea>
       </div>
       <div id="f-erreur" class="f-err" role="alert"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:12px">
-        <button type="submit" class="f-btn" data-mode="wa" style="background:#0E4D3A;color:#FAF7F2">Envoyer par WhatsApp</button>
-        <button type="submit" class="f-btn" data-mode="mail" style="background:transparent;color:#0E4D3A">Envoyer par e-mail</button>
+      <div>
+        <button type="submit" id="f-submit" class="f-btn" style="background:#0E4D3A;color:#FAF7F2">Envoyer ma demande</button>
       </div>
       <p id="f-ok" role="status" style="margin:0;font-size:14px;color:#33443C"></p>
     </form>
@@ -227,34 +230,44 @@ textarea.f-input{min-height:96px;resize:vertical}
 (function(){
   var form=document.getElementById('rdv-form');
   if(!form) return;
-  var WA='33745334470', MAIL='pacifiqueniyokwizera77@gmail.com';
+  var MAIL='pacifiqueniyokwizera77@gmail.com';
   var dateEl=document.getElementById('f-date');
   var d=new Date(); d.setDate(d.getDate()+1);
   var iso=function(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
   dateEl.min=iso(d);
-  var mode='wa';
-  Array.prototype.forEach.call(form.querySelectorAll('button[type=submit]'),function(b){
-    b.addEventListener('click',function(){mode=b.getAttribute('data-mode');});
-  });
   function fr(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0];}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var g=function(id){return document.getElementById(id).value.trim();};
-    var nom=g('f-nom'),tel=g('f-tel'),serv=g('f-service'),date=g('f-date'),heure=g('f-heure'),msg=g('f-msg');
-    var err=document.getElementById('f-erreur'),ok=document.getElementById('f-ok');
+    var nom=g('f-nom'),tel=g('f-tel'),serv=g('f-service'),date=g('f-date'),heure=g('f-heure'),msg=g('f-msg'),mail=g('f-mail');
+    var err=document.getElementById('f-erreur'),ok=document.getElementById('f-ok'),btn=document.getElementById('f-submit');
     ok.textContent='';
     if(!nom||!tel||!serv||!date||!heure){err.textContent='Merci de remplir tous les champs obligatoires.';return;}
-    var dt=new Date(date+'T12:00:00');
-    if(dt.getDay()===0){err.textContent="L'agence est fermée le dimanche. Choisissez un autre jour.";return;}
+    if(new Date(date+'T12:00:00').getDay()===0){err.textContent="L'agence est fermée le dimanche. Choisissez un autre jour.";return;}
     err.textContent='';
-    var txt="Bonjour Pax International,\nje souhaite prendre rendez-vous.\n\nNom : "+nom+"\nTéléphone : "+tel+"\nService : "+serv+"\nDate : "+fr(date)+" à "+heure+" (heure de Bujumbura)"+(msg?"\nPrécisions : "+msg:"")+"\n\nMerci de me confirmer le rendez-vous.";
-    if(mode==='wa'){
-      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank','noopener');
-      ok.textContent='WhatsApp s\'ouvre avec votre demande. Appuyez sur Envoyer pour la transmettre.';
-    }else{
-      window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent('Demande de rendez-vous - '+serv)+'&body='+encodeURIComponent(txt);
-      ok.textContent='Votre application e-mail s\'ouvre avec votre demande. Envoyez le message pour la transmettre.';
-    }
+    var quand=fr(date)+' à '+heure+' (heure de Bujumbura)';
+    var subject='Demande de rendez-vous - '+serv+' - '+nom;
+    var payload={
+      _subject:subject,_template:'table',
+      'Nom':nom,'Téléphone':tel,'Service':serv,'Rendez-vous souhaité':quand,
+      'Précisions':msg||'-','E-mail du client':mail||'-'
+    };
+    if(mail){payload._replyto=mail;}
+    btn.disabled=true; btn.textContent='Envoi en cours…';
+    fetch('https://formsubmit.co/ajax/'+MAIL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(res){
+      if(!res.ok||String(res.j.success)==='false'){throw new Error('echec');}
+      form.reset();
+      ok.textContent='Merci ! Votre demande a bien été envoyée. Nous vous répondons rapidement pour confirmer le rendez-vous.';
+    }).catch(function(){
+      var txt='Bonjour Pax International,\nje souhaite prendre rendez-vous.\n\nNom : '+nom+'\nTéléphone : '+tel+'\nService : '+serv+'\nDate : '+quand+(msg?'\nPrécisions : '+msg:'')+(mail?'\nE-mail : '+mail:'')+'\n\nMerci de me confirmer le rendez-vous.';
+      window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(txt);
+      ok.textContent="L'envoi automatique n'a pas fonctionné. Votre application e-mail s'ouvre avec votre demande : envoyez le message pour la transmettre.";
+    }).then(function(){btn.disabled=false;btn.textContent='Envoyer ma demande';});
   });
 })();
 </script>
