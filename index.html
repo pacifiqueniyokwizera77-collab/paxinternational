@@ -127,6 +127,18 @@ footer .brand b{color:#fff}footer .brand small{color:#9FB2CF}
 @media (max-width:900px){.links a.l{display:none}.hero h1{font-size:44px}.sec h2{font-size:34px}.sec{padding:68px 0}.band{padding:36px 26px}.band h2{font-size:30px}.form-card{padding:28px 22px}.chip.a{left:0}.chip.b{right:0}.hero .wrap{padding-top:56px;padding-bottom:64px}}
 @media (max-width:520px){.links .btn{white-space:nowrap;font-size:14px;padding:10px 16px!important;min-height:44px!important}.brand img{height:52px}.topbar .wrap{justify-content:center;text-align:center}.brand small{display:none}.wa span{display:none}.wa{padding:14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.scroll-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px;align-items:start}
+.scroll-tri figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(12,42,76,.55);background:#fff}
+.scroll-tri figure:nth-child(2){margin-top:40px}
+.scroll-tri img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.js .scroll-tri figure{opacity:0;transform:translateY(60px);transition:opacity .8s ease,transform .8s ease}
+.js .scroll-tri figure:nth-child(2){transition-delay:.15s}.js .scroll-tri figure:nth-child(3){transition-delay:.3s}
+.js .scroll-tri.vu figure{opacity:1;transform:none}
+.scroll-info{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:36px;color:var(--navy2);font-weight:600}
+.scroll-info span:before{content:"✦ ";color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.js .scroll-tri figure{opacity:1;transform:none;transition:none}}
+@media (max-width:700px){.scroll-tri{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}.scroll-tri figure:nth-child(2){margin-top:0}}
 </style>
 </head>
 <body>
@@ -170,6 +182,7 @@ footer .brand b{color:#fff}footer .brand small{color:#9FB2CF}
 </div></div></section>
 
 <section id="voyageurs" class="sec" style="padding-top:0"><div class="wrap"><span class="kicker">Destinations</span><h2>Des destinations, un même accompagnement</h2><div class="grid" style="margin-top:44px"><figure class="shot"><img src="photos/valise.jpg" alt="Voyageur avec sa valise sur un pont, sous un ciel bleu" width="800" height="600" loading="lazy"><figcaption><b>Voyager</b>Billets pour toutes les destinations.</figcaption></figure><figure class="shot"><img src="photos/atomium.jpg" alt="Jeune homme devant l'Atomium à Bruxelles" width="800" height="600" loading="lazy"><figcaption><b>Étudier à l'étranger</b>Formation, dossier et démarches.</figcaption></figure><figure class="shot"><img src="photos/paris.jpg" alt="Voyageur souriant devant la tour Eiffel à Paris" width="800" height="600" loading="lazy"><figcaption><b>Découvrir de nouvelles villes</b>Un seul interlocuteur pour tout organiser.</figcaption></figure><figure class="shot"><img src="photos/loisirs.jpg" alt="Voyageur souriant devant un parc de loisirs, au bord de l'eau" width="800" height="600" loading="lazy"><figcaption><b>Profiter de votre séjour</b>Hôtel réservé avant votre départ.</figcaption></figure></div></div></section>
+<section id="experience" class="sec" style="padding-top:0"><div class="wrap"><span class="kicker">Notre expérience</span><h2>Le voyage, on le connaît</h2><p style="max-width:640px;margin:14px 0 0;color:#4A5B70;font-size:18px;line-height:1.6">Billets, hôtels, démarches : nous avons parcouru ces chemins nous-mêmes, et nous vous aidons à préparer le vôtre sereinement.</p><div class="scroll-tri"><figure><img src="photos/nuit.jpg" alt="Voyageur souriant devant l'Atomium illuminé, à Bruxelles, de nuit" width="600" height="800" loading="lazy"></figure><figure><img src="photos/rue.jpg" alt="Voyageur dans une rue moderne de Bruxelles, entre arbres et immeubles de verre" width="600" height="800" loading="lazy"></figure><figure><img src="photos/atomium2.jpg" alt="Voyageur devant l'Atomium, à Bruxelles, en plein jour" width="600" height="800" loading="lazy"></figure></div><div class="scroll-info"><span>Billets d'avion</span><span>Réservation d'hôtels</span><span>Traduction de documents</span><span>Études à l'étranger</span></div></div></section>
 <section id="pourquoi" class="sec why"><div class="wrap">
 <span class="kicker">Pourquoi Pax International</span><h2>Une agence à votre écoute</h2>
 <div class="grid">
@@ -312,5 +325,6 @@ footer .brand b{color:#fff}footer .brand small{color:#9FB2CF}
   });
 })();
 </script>
+<script>document.documentElement.classList.add('js');(function(){var t=document.querySelector('.scroll-tri');if(!t)return;if(!('IntersectionObserver'in window)){t.classList.add('vu');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){t.classList.add('vu');o.disconnect()}},{threshold:.2});o.observe(t)})();</script>
 </body>
 </html>
