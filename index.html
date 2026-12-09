@@ -365,7 +365,8 @@ sun:["L'agence est fermée le dimanche. Choisissez un autre jour.","The agency i
 sending:["Envoi en cours…","Sending…"],
 send:["Envoyer ma demande","Send my request"],
 ok:["Merci ! Votre demande a bien été envoyée. Nous vous répondons rapidement pour confirmer le rendez-vous.","Thank you! Your request has been sent. We will reply quickly to confirm the appointment."],
-fb:["L'envoi automatique n'a pas fonctionné. Votre application e-mail s'ouvre avec votre demande : envoyez le message pour la transmettre.","Automatic sending did not work. Your e-mail app is opening with your request: send the message to submit it."]};
+fb:["L'envoi automatique n'a pas fonctionné. Envoyez votre demande par l'un de ces deux moyens, elle est déjà rédigée :","Automatic sending did not work. Send your request in one of these two ways, it is already written:"],
+fbwa:["Envoyer par WhatsApp","Send via WhatsApp"],fbml:["Envoyer par e-mail","Send by e-mail"]};
 var META={
 title:["Pax International Travel & Services | Billets d'avion, hôtels, traduction, études à l'étranger","Pax International Travel & Services | Flight tickets, hotels, translation, study abroad"],
 desc:["Pax International Travel & Services, à Bujumbura : vente de billets d'avion, réservation d'hôtels, traduction de documents et assistance aux étudiants qui veulent étudier à l'étranger.","Pax International Travel & Services, in Bujumbura: flight tickets, hotel booking, document translation and support for students who want to study abroad."],
@@ -433,20 +434,34 @@ if(s==='en')apply('en');else apply('fr');
     };
     if(mail){payload._replyto=mail;}
     btn.disabled=true; btn.textContent=PAXI18N.msg('sending');
+    var done=false;
+    function fallback(){
+      if(done)return; done=true;
+      var txt='Bonjour Pax International,\nje souhaite prendre rendez-vous.\n\nNom : '+nom+'\nTéléphone : '+tel+'\nService : '+servFr+'\nDate : '+quand+(msg?'\nPrécisions : '+msg:'')+(mail?'\nE-mail : '+mail:'')+'\n\nMerci de me confirmer le rendez-vous.';
+      ok.textContent=PAXI18N.msg('fb')+' ';
+      var w=document.createElement('a');w.className='btn btn-navy';w.style.cssText='margin:10px 10px 0 0;display:inline-flex';w.textContent=PAXI18N.msg('fbwa');
+      w.href='https://wa.me/33745334470?text='+encodeURIComponent(txt);w.target='_blank';w.rel='noopener';
+      var m=document.createElement('a');m.className='btn';m.style.cssText='margin:10px 0 0;display:inline-flex;border-color:var(--navy);color:var(--navy)';m.textContent=PAXI18N.msg('fbml');
+      m.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(txt);
+      ok.appendChild(document.createElement('br'));ok.appendChild(w);ok.appendChild(m);
+      btn.disabled=false;btn.textContent=PAXI18N.msg('send');
+    }
+    var ctrl=('AbortController' in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();fallback();},12000);
     fetch('https://formsubmit.co/ajax/'+MAIL,{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(payload)
+      body:JSON.stringify(payload),
+      signal:ctrl?ctrl.signal:undefined
     }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
     .then(function(res){
+      if(done)return;
       if(!res.ok||String(res.j.success)==='false'){throw new Error('echec');}
+      done=true;clearTimeout(timer);
       form.reset();
       ok.textContent=PAXI18N.msg('ok');
-    }).catch(function(){
-      var txt='Bonjour Pax International,\nje souhaite prendre rendez-vous.\n\nNom : '+nom+'\nTéléphone : '+tel+'\nService : '+servFr+'\nDate : '+quand+(msg?'\nPrécisions : '+msg:'')+(mail?'\nE-mail : '+mail:'')+'\n\nMerci de me confirmer le rendez-vous.';
-      window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(txt);
-      ok.textContent=PAXI18N.msg('fb');
-    }).then(function(){btn.disabled=false;btn.textContent=PAXI18N.msg('send');});
+      btn.disabled=false;btn.textContent=PAXI18N.msg('send');
+    }).catch(function(){clearTimeout(timer);fallback();});
   });
 })();
 </script>
