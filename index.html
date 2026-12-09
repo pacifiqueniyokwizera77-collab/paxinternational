@@ -3,154 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pax International Travel &amp; Services | Bujumbura</title>
-<meta name="description" content="Vente de billets d'avion, réservation d'hôtels, traduction de documents et assistance aux étudiants à Bujumbura, Burundi.">
-
+<title>Pax International Travel &amp; Services | Billets d'avion, hôtels, traduction, études à l'étranger</title>
+<meta name="description" content="Pax International Travel &amp; Services, à Bujumbura : vente de billets d'avion, réservation d'hôtels, traduction de documents et assistance aux étudiants qui veulent étudier à l'étranger.">
+<meta name="theme-color" content="#0A2342">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A2342' stroke='%23F2B134' stroke-width='3'/%3E%3Cpath d='M13 33 49 17 40 49 31 38z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FAF7F2}
-a{color:#0E4D3A;text-decoration:none}
-a:hover{color:#083427}
-html{scroll-behavior:smooth}
-
-.f-label{display:block;font-size:14px;font-weight:600;margin:0 0 8px;color:#14211C}
-.f-input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#14211C;background:#fff;border:1.5px solid #CFC6B4;border-radius:12px;padding:13px 14px;min-height:48px}
-.f-input:focus{outline:3px solid #E3A72F;outline-offset:1px;border-color:#0E4D3A}
-textarea.f-input{min-height:96px;resize:vertical}
-.f-btn{font:inherit;font-weight:600;font-size:16px;border-radius:999px;padding:15px 28px;min-height:48px;cursor:pointer;border:1.5px solid #0E4D3A}
-.f-btn:focus-visible{outline:3px solid #E3A72F;outline-offset:2px}
-.f-err{color:#9B2C1F;font-size:14px;margin-top:6px;min-height:0}
+:root{--navy:#0A2342;--navy2:#143A66;--gold:#F2B134;--gold2:#FFD27A;--sand:#FBF8F2;--ink:#0F1B2D;--muted:#51607A;--line:#E6DFD0;--green:#1F7A5A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-0.01em;line-height:1.2}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.topbar{background:var(--navy);color:#CBD8EC;font-size:13px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;padding-top:9px;padding-bottom:9px}
+.topbar a{color:var(--gold2);font-weight:600}
+header.nav{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:48px;height:48px;flex:none}
+.brand b{display:block;font-family:Fraunces,serif;font-size:22px;letter-spacing:.2em;line-height:1;color:var(--navy)}
+.brand small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:600}
+.links{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500}
+.links a:hover{color:var(--navy2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;padding:14px 26px;border-radius:999px;min-height:48px;border:1.5px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,.f-input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-gold{background:var(--gold);color:var(--navy);box-shadow:0 8px 24px rgba(242,177,52,.35)}
+.btn-gold:hover{background:var(--gold2)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy2)}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1100px 600px at 85% 10%,#1E4F8A 0%,rgba(30,79,138,0) 60%),linear-gradient(160deg,#0A2342 0%,#0C2D55 55%,#123F73 100%)}
+.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:80px;padding-bottom:96px}
+.hero-text{flex:1 1 480px;min-width:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:7px 16px;border-radius:999px}
+.hero h1{font-size:64px;line-height:1.04;margin:24px 0 22px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.lead{font-size:19px;color:#D2DDEE;max-width:540px;margin:0 0 34px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
+.pills span{font-size:14px;font-weight:500;color:#E6EEF9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);padding:8px 16px;border-radius:999px}
+.hero-art{flex:1 1 400px;min-width:0;display:flex;justify-content:center}
+.art{position:relative;width:100%;max-width:470px;aspect-ratio:1/1}
+.art svg.globe{width:100%;height:100%;display:block}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:#fff;color:var(--ink);padding:12px 18px 12px 12px;border-radius:16px;box-shadow:0 18px 40px rgba(3,14,32,.35);font-size:14px;font-weight:600;animation:float 6s ease-in-out infinite}
+.chip i{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#EAF1FB;flex:none}
+.chip small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.chip.a{top:2%;left:-4%}
+.chip.b{top:60%;right:-6%;animation-delay:-2s}
+.chip.c{bottom:-3%;left:-2%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.sec{padding:96px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dark,#B97F0B)}
+.sec h2{font-size:44px;line-height:1.1;margin:12px 0 18px;color:var(--navy)}
+.sec .sub{font-size:18px;color:var(--muted);max-width:620px;margin:0}
+.grid{display:flex;flex-wrap:wrap;gap:24px;margin-top:52px}
+.card{flex:1 1 250px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:14px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(10,35,66,.12)}
+.ico{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center}
+.card h3{font-size:23px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.card a.more{margin-top:auto;font-weight:600;color:var(--navy);display:inline-flex;gap:6px;align-items:center}
+.card a.more:hover{color:var(--gold-dark,#B97F0B)}
+.why{background:#fff;border-block:1px solid var(--line)}
+.why .item{flex:1 1 240px;min-width:0;display:flex;gap:16px}
+.why .num{width:44px;height:44px;border-radius:50%;background:#FFF3D6;color:#8A5C00;font-family:Fraunces,serif;font-weight:600;font-size:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.why h3{font-size:19px;color:var(--navy);margin-bottom:4px;font-family:Inter,sans-serif;font-weight:700}
+.why p{margin:0;color:var(--muted);font-size:15px}
+.steps{position:relative}
+.step{flex:1 1 280px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;position:relative}
+.step b{display:flex;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--navy);align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:24px;margin-bottom:18px}
+.step h3{font-size:22px;color:var(--navy);margin-bottom:8px}
+.step p{margin:0;color:var(--muted)}
+.band{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;border-radius:32px;padding:56px;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.band:after{content:"";position:absolute;right:-80px;top:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(242,177,52,.35),rgba(242,177,52,0) 70%)}
+.band h2{color:#fff;font-size:38px;margin:0 0 12px}
+.band p{margin:0;color:#D2DDEE;font-size:18px;max-width:560px}
+.band>*{position:relative;z-index:1}
+.rdv{background:linear-gradient(180deg,#F3ECDD 0%,var(--sand) 100%)}
+.rdv .wrap{display:flex;flex-wrap:wrap;gap:56px}
+.form-card{flex:1 1 460px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:28px;padding:40px;display:flex;flex-direction:column;gap:20px;box-shadow:0 30px 60px rgba(10,35,66,.1)}
+.hours{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 24px;max-width:420px;font-size:15px;color:var(--muted);margin-top:28px}
+.hours b{display:block;color:var(--navy);margin-bottom:4px}
+.f-label{display:block;font-size:14px;font-weight:600;margin:0 0 8px;color:var(--navy)}
+.f-input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#FBFAF7;border:1.5px solid #D9D2C2;border-radius:14px;padding:13px 15px;min-height:50px}
+.f-input:focus{border-color:var(--navy);background:#fff}
+textarea.f-input{min-height:100px;resize:vertical}
+.f-btn{font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:15px 30px;min-height:52px;cursor:pointer;border:0;background:var(--gold);color:var(--navy);box-shadow:0 8px 24px rgba(242,177,52,.35);width:100%}
+.f-btn:hover{background:var(--gold2)}
+.f-btn:disabled{opacity:.7;cursor:wait}
+.f-err{color:#9B2C1F;font-size:14px;font-weight:500}
+#f-ok{margin:0;font-size:15px;color:var(--green);font-weight:600}
+.contact-list{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.crow{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px}
+.crow .ci{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:flex;align-items:center;justify-content:center;flex:none}
+.crow small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.crow span{font-size:18px;font-weight:600;color:var(--navy);word-break:break-word}
+footer{background:var(--navy);color:#B8C7DE;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;padding-top:36px;padding-bottom:36px}
+footer .brand b{color:#fff}footer .brand small{color:#9FB2CF}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:#1FA855;color:#fff;font-weight:700;font-size:15px;padding:14px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.wa:hover{background:#188A45}
+@media (max-width:900px){.links a.l{display:none}.hero h1{font-size:44px}.sec h2{font-size:34px}.sec{padding:68px 0}.band{padding:36px 26px}.band h2{font-size:30px}.form-card{padding:28px 22px}.chip.a{left:0}.chip.b{right:0}.hero .wrap{padding-top:56px;padding-bottom:64px}}
+@media (max-width:520px){.links .btn{white-space:nowrap;font-size:14px;padding:10px 16px!important;min-height:44px!important}.brand svg{width:42px;height:42px}.topbar .wrap{justify-content:center;text-align:center}.brand small{display:none}.wa span{display:none}.wa{padding:14px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-
 </head>
 <body>
+<div class="topbar"><div class="wrap"><span>Du lundi au samedi, 9 h – 17 h · Galerie Lilia, Bujumbura</span><a href="https://wa.me/33745334470">WhatsApp : +33 7 45 33 44 70</a></div></div>
+<header class="nav"><div class="wrap"><a class="brand" href="#haut" aria-label="Pax International Travel &amp; Services, accueil"><svg viewBox="0 0 64 64" role="img" aria-label="Logo Pax International"><circle cx="32" cy="32" r="30" fill="#0A2342" stroke="#F2B134" stroke-width="3"/><path d="M13 33 49 17 40 49 31 38z" fill="#fff"/><path d="M31 38 49 17" stroke="#0A2342" stroke-width="2.2" stroke-linecap="round"/><path d="M11 46Q32 58 54 41" fill="none" stroke="#F2B134" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>PAX</b><small>International Travel &amp; Services</small></span></a>
+<nav class="links" aria-label="Navigation principale"><a class="l" href="#services">Services</a><a class="l" href="#pourquoi">Pourquoi nous</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#contact">Contact</a><a class="btn btn-gold" href="#rdv" style="padding:11px 22px;min-height:44px">Prendre rendez-vous</a></nav></div></header>
 
-
-<div style="font-family:Inter,system-ui,sans-serif;color:#14211C;background:#FAF7F2;line-height:1.55">
-
-<!-- NAV -->
-<div style="max-width:1200px;margin:0 auto;padding:22px 32px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
-  <a href="#haut" style="display:flex;align-items:center;gap:12px;color:#14211C">
-    <span style="width:40px;height:40px;border-radius:50%;background:#0E4D3A;color:#FAF7F2;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:600;font-size:20px">P</span>
-    <span style="font-family:Fraunces,serif;font-weight:600;font-size:20px;line-height:1.1">Pax International<br><span style="font-family:Inter,sans-serif;font-weight:500;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#4A5A52">Travel &amp; Services</span></span>
-  </a>
-  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500">
-    <a href="#services">Services</a>
-    <a href="#etapes">Comment ça marche</a>
-    <a href="#rdv" style="background:#0E4D3A;color:#FAF7F2;padding:12px 22px;border-radius:999px">Prendre rendez-vous</a>
-  </div>
+<section id="haut" class="hero"><div class="wrap">
+<div class="hero-text">
+<span class="eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFD27A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Bujumbura, Burundi</span>
+<h1>Votre voyage <em>commence ici.</em></h1>
+<p class="lead">Billets d'avion, hôtels, traduction de documents et accompagnement pour vos études à l'étranger : une seule agence, un seul interlocuteur, de votre première question jusqu'au départ.</p>
+<div class="hero-cta"><a class="btn btn-gold" href="#rdv">Prendre rendez-vous</a><a class="btn btn-ghost" href="#services">Découvrir nos services</a></div>
+<div class="pills"><span>Billets d'avion</span><span>Hôtels</span><span>Traduction</span><span>Études à l'étranger</span></div>
 </div>
+<div class="hero-art"><div class="art"><svg class="globe" viewBox="0 0 400 400" aria-hidden="true">
+<defs><radialGradient id="g1" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#2C6AB5"/><stop offset="1" stop-color="#0E3260"/></radialGradient></defs>
+<circle cx="200" cy="200" r="178" fill="url(#g1)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+<g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4">
+<ellipse cx="200" cy="200" rx="178" ry="70"/><ellipse cx="200" cy="200" rx="178" ry="130"/>
+<ellipse cx="200" cy="200" rx="70" ry="178"/><ellipse cx="200" cy="200" rx="130" ry="178"/><path d="M22 200h356M200 22v356"/></g>
+<path d="M92 270C120 120 270 70 322 130" fill="none" stroke="#F2B134" stroke-width="3.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+<circle cx="92" cy="270" r="9" fill="#fff"/><circle cx="92" cy="270" r="18" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+<circle cx="322" cy="130" r="9" fill="#F2B134"/><circle cx="322" cy="130" r="18" fill="none" stroke="rgba(242,177,52,.6)" stroke-width="2"/>
+<g transform="translate(206 92) rotate(35) scale(1.9)" fill="#fff"><path d="M-12 0 12-8 8 12 0 6z"/></g>
+<text x="60" y="312" fill="#fff" font-family="Inter,sans-serif" font-size="15" font-weight="600">Bujumbura</text>
+<text x="272" y="168" fill="#FFD27A" font-family="Inter,sans-serif" font-size="15" font-weight="600">Votre destination</text></svg>
+<div class="chip a"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></i><div>Billet d'avion<small>Réservé pour vous</small></div></div>
+<div class="chip b"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></i><div>Documents traduits<small>Prêts pour votre dossier</small></div></div>
+<div class="chip c"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A2342" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6M3 12h18v8M21 12V9a2 2 0 0 0-2-2h-8v5"/><circle cx="7" cy="10" r="1.6"/></svg></i><div>Hôtel réservé<small>Avant votre arrivée</small></div></div>
+</div></div></div></section>
 
-<!-- HERO -->
-<div id="haut" style="max-width:1200px;margin:0 auto;padding:56px 32px 88px;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
-  <div style="flex:1 1 480px;min-width:0">
-    <div style="display:inline-block;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A;border:1px solid #0E4D3A;padding:6px 14px;border-radius:999px">Bujumbura, Burundi</div>
-    <h1 style="font-family:Fraunces,serif;font-weight:600;font-size:60px;line-height:1.05;margin:24px 0 20px;letter-spacing:-0.01em">Partez à l'étranger, <span style="color:#0E4D3A">l'esprit en paix.</span></h1>
-    <p style="font-size:19px;max-width:520px;margin:0 0 32px;color:#33443C">Vente de billets d'avion, réservation d'hôtels, traduction de documents et assistance aux étudiants qui veulent étudier à l'étranger : une seule agence pour préparer votre départ, de la première démarche à l'arrivée.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:14px">
-      <a href="#rdv" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px;min-height:20px">Prendre rendez-vous</a>
-      <a href="#services" style="border:1.5px solid #14211C;color:#14211C;padding:14px 28px;border-radius:999px;font-weight:600;font-size:16px">Voir nos services</a>
-    </div>
-  </div>
-  <div style="flex:1 1 380px;min-width:0">
-    <div style="background:#0E4D3A;border-radius:28px;padding:36px;color:#FAF7F2;display:flex;flex-direction:column;gap:20px">
-      <div style="font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:#CFE3D9;font-weight:600">Votre voyage, étape par étape</div>
-      <svg viewBox="0 0 400 120" width="100%" role="img" aria-label="Trajet depuis Bujumbura vers votre destination" style="display:block">
-        <path d="M30 95 C 120 5, 280 5, 370 60" fill="none" stroke="#E3A72F" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
-        <circle cx="30" cy="95" r="8" fill="#FAF7F2"/>
-        <circle cx="370" cy="60" r="8" fill="#E3A72F"/>
-      </svg>
-      <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:500"><span>Bujumbura</span><span>Votre destination</span></div>
-      <div style="height:1px;background:rgba(250,247,242,0.25)"></div>
-      <div style="display:flex;flex-direction:column;gap:10px;font-size:16px">
-        <div>Billet d'avion acheté</div>
-        <div>Documents traduits</div>
-        <div>Accompagnement pour vos études</div>
-        <div>Hôtel réservé</div>
-      </div>
-    </div>
-  </div>
-</div>
+<section id="services" class="sec"><div class="wrap">
+<span class="kicker">Nos services</span><h2>Tout pour voyager et étudier sans stress</h2>
+<p class="sub">Quatre services, un seul point de contact. Dites-nous votre projet, nous nous occupons du reste.</p>
+<div class="grid">
+<div class="card"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div><h3>Vente de billets d'avion</h3><p>Nous cherchons et réservons le billet qui correspond à vos dates et à votre budget, pour toutes les destinations.</p><a class="more" href="#rdv">Réserver un billet <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6M3 12h18v8M21 12V9a2 2 0 0 0-2-2h-8v5"/><circle cx="7" cy="10" r="1.6"/></svg></div><h3>Réservation d'hôtels</h3><p>Un hébergement réservé avant votre départ, dans la ville et au prix qui vous conviennent.</p><a class="more" href="#rdv">Réserver un hôtel <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div><h3>Traduction de documents</h3><p>Relevés de notes, diplômes, actes et pièces de dossier traduits avec soin pour vos démarches à l'étranger.</p><a class="more" href="#rdv">Faire traduire <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="card"><div class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></div><h3>Assistance aux étudiants</h3><p>Vous voulez faire vos études à l'étranger ? Nous vous accompagnons dans le choix de votre formation et dans vos démarches.</p><a class="more" href="#rdv">Être accompagné <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+</div></div></section>
 
-<!-- SERVICES -->
-<div id="services" style="background:#F0EADF;padding:88px 0">
-  <div style="max-width:1200px;margin:0 auto;padding:0 32px">
-    <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Nos services</div>
-    <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 48px;max-width:640px">Tout ce qu'il faut pour voyager sans stress</h2>
-    <div style="display:flex;flex-wrap:wrap;gap:24px">
-      <div style="flex:1 1 250px;min-width:0;background:#FAF7F2;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E4D3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-        <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Vente de billets d'avion</h3>
-        <p style="margin:0;color:#33443C">Nous cherchons et réservons le billet qui correspond à vos dates et à votre budget, pour toutes les destinations.</p>
-      </div>
-      <div style="flex:1 1 250px;min-width:0;background:#FAF7F2;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E4D3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
-        <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Traduction de documents</h3>
-        <p style="margin:0;color:#33443C">Relevés de notes, diplômes, actes et pièces de dossier traduits avec soin pour vos démarches à l'étranger.</p>
-      </div>
-      <div style="flex:1 1 250px;min-width:0;background:#FAF7F2;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E4D3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg>
-        <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Assistance aux étudiants</h3>
-        <p style="margin:0;color:#33443C">Vous voulez faire vos études à l'étranger ? Nous vous accompagnons dans le choix de votre formation et dans vos démarches.</p>
-      </div>
-      <div style="flex:1 1 250px;min-width:0;background:#FAF7F2;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0E4D3A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6M3 12h18v8M21 12V9a2 2 0 0 0-2-2h-8v5"/><circle cx="7" cy="10" r="1.6"/></svg>
-        <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Réservation d'hôtels</h3>
-        <p style="margin:0;color:#33443C">Un hébergement réservé avant votre départ, dans la ville et au prix qui vous conviennent.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<section id="pourquoi" class="sec why"><div class="wrap">
+<span class="kicker">Pourquoi Pax International</span><h2>Une agence à votre écoute</h2>
+<div class="grid">
+<div class="item"><div class="num">1</div><div><h3>Un seul interlocuteur</h3><p>Vous parlez à la même personne du premier message jusqu'à votre départ.</p></div></div>
+<div class="item"><div class="num">2</div><div><h3>Un devis clair</h3><p>Vous savez ce que vous payez avant de commencer, sans mauvaise surprise.</p></div></div>
+<div class="item"><div class="num">3</div><div><h3>Un accompagnement humain</h3><p>Nous répondons à vos questions simplement, en français.</p></div></div>
+<div class="item"><div class="num">4</div><div><h3>Pensé pour les étudiants</h3><p>Conseils sur les formations, les dossiers et les démarches pour étudier à l'étranger.</p></div></div>
+</div></div></section>
 
-<!-- ETAPES -->
-<div id="etapes" style="max-width:1200px;margin:0 auto;padding:88px 32px">
-  <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Comment ça marche</div>
-  <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 48px;max-width:640px">Trois étapes, un interlocuteur</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:32px">
-    <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-      <div style="width:48px;height:48px;border-radius:50%;background:#E3A72F;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:600;font-size:22px">1</div>
-      <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Vous nous écrivez</h3>
-      <p style="margin:0;color:#33443C">Dites-nous ce dont vous avez besoin par WhatsApp, par e-mail ou en passant à l'agence.</p>
-    </div>
-    <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-      <div style="width:48px;height:48px;border-radius:50%;background:#E3A72F;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:600;font-size:22px">2</div>
-      <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Nous préparons votre offre</h3>
-      <p style="margin:0;color:#33443C">Vous recevez un devis clair, sans frais cachés, avec les options possibles.</p>
-    </div>
-    <div style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:12px">
-      <div style="width:48px;height:48px;border-radius:50%;background:#E3A72F;display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-weight:600;font-size:22px">3</div>
-      <h3 style="font-family:Fraunces,serif;font-weight:600;font-size:24px;margin:0">Vous partez sereinement</h3>
-      <p style="margin:0;color:#33443C">Billet, documents et réservations sont prêts : vous n'avez plus qu'à voyager.</p>
-    </div>
-  </div>
-</div>
+<section id="etapes" class="sec"><div class="wrap">
+<span class="kicker">Comment ça marche</span><h2>Trois étapes, c'est tout</h2>
+<div class="grid steps">
+<div class="step"><b>1</b><h3>Vous nous écrivez</h3><p>Prenez rendez-vous avec le formulaire, ou écrivez-nous sur WhatsApp ou par e-mail.</p></div>
+<div class="step"><b>2</b><h3>Nous préparons votre offre</h3><p>Vous recevez un devis clair avec les options possibles pour votre projet.</p></div>
+<div class="step"><b>3</b><h3>Vous partez sereinement</h3><p>Billet, documents et réservations sont prêts : il ne vous reste qu'à voyager.</p></div>
+</div></div></section>
 
-<!-- ETUDES BAND -->
-<div style="background:#0E4D3A;color:#FAF7F2;padding:72px 0">
-  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
-    <div style="flex:1 1 520px;min-width:0">
-      <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:38px;line-height:1.12;margin:0 0 16px">Un projet d'études à l'étranger ?</h2>
-      <p style="margin:0;font-size:18px;color:#DCEBE3;max-width:620px">Parlons de votre parcours, de vos choix de formation et des démarches à suivre. Le premier échange est gratuit.</p>
-    </div>
-    <a href="#rdv" style="background:#E3A72F;color:#14211C;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px">Prendre rendez-vous</a>
-  </div>
-</div>
+<section class="wrap" style="padding-bottom:96px"><div class="band"><div><h2>Un projet d'études à l'étranger ?</h2><p>Parlons de votre parcours, de vos choix de formation et des démarches à suivre. Le premier échange est gratuit.</p></div><a class="btn btn-gold" href="#rdv">Prendre rendez-vous</a></div></section>
 
-
-<!-- RENDEZ-VOUS -->
-<div id="rdv" style="background:#F0EADF;padding:88px 0">
-  <div style="max-width:1200px;margin:0 auto;padding:0 32px;display:flex;flex-wrap:wrap;gap:56px">
-    <div style="flex:1 1 340px;min-width:0">
-      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Rendez-vous</div>
-      <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 20px">Réservez un rendez-vous</h2>
-      <p style="margin:0 0 24px;font-size:18px;color:#33443C;max-width:420px">Choisissez le service, le jour et l'heure qui vous conviennent. Nous vous confirmons votre rendez-vous par e-mail ou par téléphone.</p>
-      <div style="background:#FAF7F2;border-radius:16px;padding:20px 24px;max-width:420px;font-size:15px;color:#33443C">
-        <div style="font-weight:600;color:#14211C;margin-bottom:4px">Horaires d'ouverture</div>
-        Du lundi au samedi, de 9 h à 17 h (heure de Bujumbura). Fermé le dimanche.
-      </div>
-    </div>
-    <form id="rdv-form" novalidate style="flex:1 1 440px;min-width:0;background:#FAF7F2;border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<section id="rdv" class="sec rdv"><div class="wrap">
+<div style="flex:1 1 340px;min-width:0"><span class="kicker">Rendez-vous</span><h2>Réservez votre <span style="white-space:nowrap">rendez-vous</span></h2>
+<p class="sub">Choisissez le service, le jour et l'heure qui vous conviennent. Nous vous confirmons votre rendez-vous par e-mail ou par téléphone.</p>
+<div class="hours"><b>Horaires d'ouverture</b>Du lundi au samedi, de 9 h à 17 h (heure de Bujumbura). Fermé le dimanche.</div></div>
+<form id="rdv-form" class="form-card" novalidate aria-label="Formulaire de rendez-vous">
       <div>
         <label class="f-label" for="f-nom">Nom complet</label>
         <input class="f-input" id="f-nom" name="nom" type="text" autocomplete="name" required>
@@ -194,38 +220,23 @@ textarea.f-input{min-height:96px;resize:vertical}
       </div>
       <div id="f-erreur" class="f-err" role="alert"></div>
       <div>
-        <button type="submit" id="f-submit" class="f-btn" style="background:#0E4D3A;color:#FAF7F2">Envoyer ma demande</button>
+        <button type="submit" id="f-submit" class="f-btn">Envoyer ma demande</button>
       </div>
       <p id="f-ok" role="status" style="margin:0;font-size:14px;color:#33443C"></p>
     </form>
-  </div>
-</div>
+</div></section>
 
-<!-- CONTACT -->
-<div id="contact" style="max-width:1200px;margin:0 auto;padding:88px 32px;display:flex;flex-wrap:wrap;gap:56px">
-  <div style="flex:1 1 380px;min-width:0">
-    <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#0E4D3A">Contact</div>
-    <h2 style="font-family:Fraunces,serif;font-weight:600;font-size:42px;line-height:1.1;margin:12px 0 20px">Parlons de votre projet</h2>
-    <p style="margin:0;font-size:18px;color:#33443C;max-width:460px">Écrivez-nous, nous répondons avec une proposition adaptée à votre situation.</p>
-  </div>
-  <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:16px">
-    <a href="https://wa.me/33745334470" style="display:block;background:#F0EADF;border-radius:16px;padding:22px 26px;color:#14211C"><span style="display:block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0E4D3A">WhatsApp</span><span style="font-size:20px;font-weight:500">+33 7 45 33 44 70</span></a>
-    <a href="mailto:pacifiqueniyokwizera77@gmail.com" style="display:block;background:#F0EADF;border-radius:16px;padding:22px 26px;color:#14211C"><span style="display:block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0E4D3A">E-mail</span><span style="font-size:20px;font-weight:500">pacifiqueniyokwizera77@gmail.com</span></a>
-    <div style="background:#F0EADF;border-radius:16px;padding:22px 26px"><span style="display:block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0E4D3A">Agence</span><span style="font-size:20px;font-weight:500">Galerie Lilia, Bujumbura, Burundi</span></div>
-    <div style="background:#F0EADF;border-radius:16px;padding:22px 26px"><span style="display:block;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0E4D3A">Horaires</span><span style="font-size:20px;font-weight:500">Du lundi au samedi, de 9 h à 17 h</span></div>
-  </div>
-</div>
+<section id="contact" class="sec" style="padding-top:72px"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 340px;min-width:0"><span class="kicker">Contact</span><h2>Parlons de votre projet</h2><p class="sub">Écrivez-nous : nous répondons avec une proposition adaptée à votre situation.</p></div>
+<div class="contact-list">
+<a class="crow" href="https://wa.me/33745334470"><div class="ci"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><div><small>WhatsApp</small><span>+33 7 45 33 44 70</span></div></a>
+<a class="crow" href="mailto:pacifiqueniyokwizera77@gmail.com"><div class="ci"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>E-mail</small><span>pacifiqueniyokwizera77@gmail.com</span></div></a>
+<div class="crow"><div class="ci"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><small>Agence</small><span>Galerie Lilia, Bujumbura, Burundi</span></div></div>
+<div class="crow"><div class="ci"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>Horaires</small><span>Lundi – samedi, 9 h – 17 h</span></div></div>
+</div></div></section>
 
-<!-- FOOTER -->
-<div style="border-top:1px solid #DDD5C6">
-  <div style="max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:14px;color:#4A5A52">
-    <span>© Pax International Travel &amp; Services, Bujumbura</span>
-    <span>Billets d'avion · Hôtels · Traduction · Assistance aux étudiants</span>
-  </div>
-</div>
-
-</div>
-
+<footer><div class="wrap"><a class="brand" href="#haut" aria-label="Pax International Travel &amp; Services, accueil"><svg viewBox="0 0 64 64" role="img" aria-label="Logo Pax International"><circle cx="32" cy="32" r="30" fill="#0A2342" stroke="#F2B134" stroke-width="3"/><path d="M13 33 49 17 40 49 31 38z" fill="#fff"/><path d="M31 38 49 17" stroke="#0A2342" stroke-width="2.2" stroke-linecap="round"/><path d="M11 46Q32 58 54 41" fill="none" stroke="#F2B134" stroke-width="3.2" stroke-linecap="round"/></svg><span><b>PAX</b><small>International Travel &amp; Services</small></span></a><span>© Pax International Travel &amp; Services · Bujumbura, Burundi</span></div></footer>
+<a class="wa" href="https://wa.me/33745334470" aria-label="Écrire sur WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>
 <script>
 (function(){
   var form=document.getElementById('rdv-form');
